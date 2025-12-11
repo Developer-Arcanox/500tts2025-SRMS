@@ -202,6 +202,34 @@ def updateStudent():
     print(twoLine + "Student updated successfully" + twoLine)
 
 
+def deleteStudent():
+    id = int(input("Enter student's I'd: "))
+
+    file = open(FILE, "r")
+
+    data = file.readlines()
+
+    dataToStore = []
+
+    if not data:
+        print("No record found")
+        return
+    else:
+        for record in data:
+            studentData = record.split(",")
+
+            if int(studentData[0]) != id:
+                dataToStore.append(record)
+
+    file.close()
+
+    file = open(FILE, "w")
+
+    file.writelines(dataToStore)
+
+    file.close()
+
+
 # ======================== Main Logic
 
 FILE = "students.txt"
@@ -228,7 +256,7 @@ while True:
     elif choice == 4:
         updateStudent()
     elif choice == 5:
-        pass
+        deleteStudent()
     elif choice == 6:
         print(twoLine + "Exiting Program...")
         break
